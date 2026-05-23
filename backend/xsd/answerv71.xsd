@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:r="http://system.aib-net.org" xmlns:xs="http://www.w3.org/2001/XMLSchema" targetNamespace="http://system.aib-net.org" elementFormDefault="qualified">
+    <xs:element name="AcknowledgementMessageID" type="xs:token"/>
+  <xs:element name="Env">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element ref="r:Header"/>
+        <xs:element ref="r:Body"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="MessageID" type="xs:token"/>
+  <xs:element name="Message">
+    <xs:complexType>
+      <xs:simpleContent>
+        <xs:extension base="xs:boolean">
+          <xs:attribute name="ERR" type="xs:NMTOKEN" use="optional"/>
+        </xs:extension>
+      </xs:simpleContent>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="Content">
+    <xs:complexType>
+      <xs:simpleContent>
+        <xs:extension base="xs:boolean">
+          <xs:attribute name="ERR" type="xs:NMTOKEN" use="optional"/>
+        </xs:extension>
+      </xs:simpleContent>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="Body">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element ref="r:MessageID"/>
+        <xs:element ref="r:Message"/>
+        <xs:element ref="r:Content"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="Header">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element ref="r:AcknowledgementMessageID"/>
+        <xs:element ref="r:FromRegistry"/>
+        <xs:element ref="r:ToRegistry"/>
+        <xs:element ref="r:Context"/>
+      </xs:sequence>
+      <xs:attribute name="MessageTransmissionTime" type="xs:dateTime" use="required"/>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="Context">
+    <xs:simpleType>
+      <xs:restriction base="xs:token">
+        <xs:enumeration value="acknowledge"/>
+      </xs:restriction>
+    </xs:simpleType>
+  </xs:element>
+  <xs:element name="FromRegistry">
+    <xs:complexType>
+      <xs:simpleContent>
+        <xs:extension base="xs:token">
+          <xs:attribute name="cS" type="xs:NMTOKEN" use="optional" default="GS1"/>
+        </xs:extension>
+      </xs:simpleContent>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ToRegistry">
+    <xs:complexType>
+      <xs:simpleContent>
+        <xs:extension base="xs:token">
+          <xs:attribute name="cS" type="xs:NMTOKEN" use="optional" default="GS1"/>
+        </xs:extension>
+      </xs:simpleContent>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

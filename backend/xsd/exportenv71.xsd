@@ -1,0 +1,279 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:r="http://system.aib-net.org" xmlns:xs="http://www.w3.org/2001/XMLSchema" targetNamespace="http://system.aib-net.org" elementFormDefault="qualified" attributeFormDefault="unqualified">
+	<xs:element name="Env">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="r:Header"/>
+				<xs:element ref="r:Body"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="Header">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="r:MessageID"/>
+				<xs:element ref="r:FromRegistry"/>
+				<xs:element ref="r:ToRegistry"/>
+				<xs:element ref="r:Context"/>
+			</xs:sequence>
+			<xs:attribute name="MessageTransmissionTime" type="xs:dateTime" use="required"/>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="MessageID" type="xs:token"/>
+	<xs:element name="FromRegistry">
+		<xs:complexType>
+			<xs:simpleContent>
+				<xs:extension base="xs:token">
+					<xs:attribute name="cS" type="xs:NMTOKEN" use="optional" default="GS1"/>
+				</xs:extension>
+			</xs:simpleContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="ToRegistry">
+		<xs:complexType>
+			<xs:simpleContent>
+				<xs:extension base="xs:token">
+					<xs:attribute name="cS" type="xs:NMTOKEN" use="optional" default="GS1"/>
+				</xs:extension>
+			</xs:simpleContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="Context">
+		<xs:simpleType>
+			<xs:restriction base="xs:token">
+				<xs:enumeration value="transfer"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:element>
+	<xs:element name="Body">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="r:SendingAccountID"/>
+				<xs:element ref="r:ReceivingAccountID"/>
+				<xs:element ref="r:NumberOfCertificates"/>
+				<xs:element ref="r:Certificates" maxOccurs="unbounded"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="SendingAccountID">
+		<xs:complexType>
+			<xs:simpleContent>
+				<xs:extension base="r:AccountID">
+					<xs:attribute name="cS" type="xs:NMTOKEN" use="optional" default="eecs"/>
+				</xs:extension>
+			</xs:simpleContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="ReceivingAccountID">
+		<xs:complexType>
+			<xs:simpleContent>
+				<xs:extension base="r:AccountID">
+					<xs:attribute name="cS" type="xs:NMTOKEN" use="optional" default="eecs"/>
+				</xs:extension>
+			</xs:simpleContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="NumberOfCertificates" type="xs:positiveInteger"/>
+	<xs:element name="Certificates">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="r:EnergyMedium"/>
+				<xs:element ref="r:Purpose" maxOccurs="unbounded"/>
+				<xs:element ref="r:ProductStatus" maxOccurs="unbounded"/>
+				<xs:element ref="r:ProductType" maxOccurs="unbounded"/>
+				<xs:element ref="r:StartCertificateNumber"/>
+				<xs:element ref="r:EndCertificateNumber"/>
+				<xs:element ref="r:IssuingBody"/>
+				<xs:element ref="r:CompetentAuthority"/>
+				<xs:element ref="r:CountryOfIssue"/>
+				<xs:element ref="r:IssuedDate"/>
+				<xs:element ref="r:ProductionDeviceID"/>
+				<xs:element ref="r:ProductionDeviceName" minOccurs="0"/>
+				<xs:element ref="r:Capacity"/>
+				<xs:element ref="r:DateOperational"/>
+				<xs:element ref="r:ProductionPeriod"/>
+				<xs:element ref="r:TypeOfInstallation"/>
+				<xs:element ref="r:EnergySource"/>
+				<xs:element ref="r:EarmarkFlag"/>
+				<xs:element ref="r:ProductionSupportDescription" minOccurs="0"/>
+				<xs:element ref="r:InvestmentSupportDescription" minOccurs="0"/>
+				<xs:element ref="r:ProductionDeviceLocation"/>
+				<xs:element ref="r:UseOfHeat" minOccurs="0"/>
+				<xs:element ref="r:LowerCalorificValue" minOccurs="0"/>
+				<xs:element ref="r:PrimaryEnergySavings" minOccurs="0"/>
+				<xs:element ref="r:CO2Emissions" minOccurs="0"/>
+				<xs:element ref="r:RadioactiveWasteProduced" minOccurs="0"/>
+				<xs:element ref="r:UsefulCogenHeat" minOccurs="0"/>
+				<xs:element ref="r:ElectricalEfficiency" minOccurs="0"/>
+				<xs:element ref="r:ThermalEfficiency" minOccurs="0"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="EnergyMedium">
+		<xs:simpleType>
+			<xs:restriction base="xs:token">
+				<xs:enumeration value="Electricity"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:element>
+	<xs:element name="Purpose" type="xs:token"/>
+	<xs:element name="ProductStatus" type="xs:token"/>
+	<xs:element name="ProductType" type="xs:token"/>
+	<xs:element name="StartCertificateNumber">
+		<xs:complexType>
+			<xs:simpleContent>
+				<xs:extension base="r:CertificateNumberType">
+					<xs:attribute name="cS" type="xs:NMTOKEN" use="optional" default="eecs"/>
+				</xs:extension>
+			</xs:simpleContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="EndCertificateNumber">
+		<xs:complexType>
+			<xs:simpleContent>
+				<xs:extension base="r:CertificateNumberType">
+					<xs:attribute name="cS" type="xs:NMTOKEN" use="optional" default="eecs"/>
+				</xs:extension>
+			</xs:simpleContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="IssuingBody" type="xs:token"/>
+	<xs:element name="CompetentAuthority" type="xs:token"/>
+	<xs:element name="CountryOfIssue" type="xs:token"/>
+	<xs:element name="IssuedDate">
+		<xs:simpleType>
+			<xs:restriction base="xs:date">
+				<xs:minInclusive value="2004-03-17"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:element>
+	<xs:element name="ProductionDeviceID">
+		<xs:complexType>
+			<xs:simpleContent>
+				<xs:extension base="xs:token">
+					<xs:attribute name="cS" type="xs:NMTOKEN" use="optional" default="GS1"/>
+				</xs:extension>
+			</xs:simpleContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="ProductionDeviceName" type="xs:token"/>
+	<xs:element name="Capacity">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element name="ElectricalCapacity" type="xs:decimal"/>
+				<xs:element name="MechanicalCapacity" type="xs:decimal" minOccurs="0"/>
+				<xs:element name="ThermalCapacity" type="xs:decimal" minOccurs="0"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="DateOperational">
+		<xs:simpleType>
+			<xs:restriction base="xs:date">
+				<xs:minInclusive value="1800-01-01"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:element>
+	<xs:element name="ProductionPeriod">
+		<xs:complexType>
+			<xs:attribute name="startdate" use="required">
+				<xs:simpleType>
+					<xs:restriction base="xs:date">
+						<xs:minInclusive value="2004-03-17"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:attribute>
+			<xs:attribute name="enddate" use="required">
+				<xs:simpleType>
+					<xs:restriction base="xs:date">
+						<xs:minInclusive value="2004-03-17"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:attribute>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="TypeOfInstallation">
+		<xs:complexType>
+			<xs:simpleContent>
+				<xs:extension base="xs:token">
+					<xs:attribute name="cS" type="xs:NMTOKEN" use="optional" default="eecs"/>
+				</xs:extension>
+			</xs:simpleContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="EnergySource">
+		<xs:complexType>
+			<xs:simpleContent>
+				<xs:extension base="xs:token">
+					<xs:attribute name="cS" type="xs:NMTOKEN" use="optional" default="eecs"/>
+				</xs:extension>
+			</xs:simpleContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="EarmarkFlag">
+		<xs:complexType>
+			<xs:simpleContent>
+				<xs:extension base="xs:byte">
+					<xs:attribute name="cS" type="xs:NMTOKEN" use="optional" default="eecs"/>
+				</xs:extension>
+			</xs:simpleContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="ProductionSupportDescription" type="xs:string"/>
+	<xs:element name="InvestmentSupportDescription" type="xs:string"/>
+	<xs:element name="ProductionDeviceLocation">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="r:ProductionDeviceCoordinates" minOccurs="0"/>
+				<xs:element ref="r:ProductionDeviceAddress" minOccurs="0"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="ProductionDeviceCoordinates">
+		<xs:complexType>
+			<xs:attribute name="Longitude" type="xs:token" use="required"/>
+			<xs:attribute name="Latitude" type="xs:token" use="required"/>
+			<xs:attribute name="CoordinateCode" type="xs:token" use="required"/>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="ProductionDeviceAddress">
+		<xs:complexType>
+			<xs:attribute name="Country" type="xs:token" use="required"/>
+			<xs:attribute name="City" type="xs:token" use="required"/>
+			<xs:attribute name="PostCode" type="xs:token" use="required"/>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="UseOfHeat" type="xs:token"/>
+	<xs:element name="LowerCalorificValue" type="xs:positiveInteger"/>
+	<xs:element name="RadioactiveWasteProduced" type="xs:positiveInteger"/>
+	<xs:element name="PrimaryEnergySavings">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element name="PercentagePrimaryEnergySaved" type="xs:nonNegativeInteger"/>
+				<xs:element name="AmountPrimaryEnergySaved" type="xs:positiveInteger"/>
+				<xs:element name="OverallPrimaryEnergySavings" type="xs:positiveInteger"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="CO2Emissions">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element name="CO2EmissionProduced" type="xs:nonNegativeInteger"/>
+				<xs:element name="AbsoluteCO2EmissionSaved" type="xs:nonNegativeInteger" minOccurs="0"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="UsefulCogenHeat" type="xs:decimal"/>
+	<xs:element name="ElectricalEfficiency" type="xs:positiveInteger"/>
+	<xs:element name="ThermalEfficiency" type="xs:positiveInteger"/>
+	<xs:simpleType name="CertificateNumberType">
+		<xs:restriction base="xs:nonNegativeInteger">
+			<xs:totalDigits value="30"/>
+			<xs:minInclusive value="100000000000000000000000000000"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="AccountID">
+		<xs:restriction base="xs:string">
+			<xs:whiteSpace value="preserve"/>
+		</xs:restriction>
+	</xs:simpleType>
+</xs:schema>
